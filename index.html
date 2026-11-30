@@ -20,7 +20,7 @@
 }
 /* スマートフォンの横画面だけを全画面学習モードにする */
 @media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
- html{height:100%;overflow:hidden}
+ html{height:100%}
  body.study-active{height:100%;overflow:hidden;background:#f2f6fa}
  body.study-active .hero,body.study-active .footer,body.study-active .help{display:none}
  body.study-active main.wrap{
@@ -78,6 +78,7 @@
 <main class="wrap">
 <section id="home">
 <p class="intro">学習したい単元を選んでください。学習履歴はこのブラウザ内に保存されます。</p>
+<div class="panel" style="margin:14px 0;background:#eaf4fd"><h2 style="font-size:20px;margin:0 0 8px">総合復習ライブラリ（新機能）</h2><p class="intro">全分野を検索し、複数の問題集から一括復習。苦手・未学習・お気に入り・復習予定日、学習履歴バックアップに対応。</p><a href="./review.html" class="deck-button" style="min-height:0;text-decoration:none;padding:15px"><strong>総合復習ページを開く ›</strong><small>既存の問題集と学習履歴を引き継ぎます。</small></a><p class="intro">個人学習・端末間同期はFirebase設定後に利用できます。</p></div>
 <h2 style="font-size:19px;margin:24px 0 0">司法書士・民法（770問）</h2>
 <div id="deckList" class="deck-grid"></div>
 <h2 style="font-size:19px;margin:28px 0 0">精神看護学（103問）</h2>
@@ -169,7 +170,7 @@ $('goHome').onclick=goHome;$('flashcard').onclick=flip;$('flip').onclick=flip;$(
 $('reset').onclick=()=>{if(confirm('この単元の学習履歴を消去しますか？')){history={};putHistory(active,history);position=0;flipped=false;render()}};
 $('export').onclick=()=>{if(!active)return;let content=JSON.stringify({format:'2026-study-cards-v1',deck:active,exported:new Date().toISOString(),reviews:history},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`${active}-review.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(obj.deck!==active||!obj.reviews||typeof obj.reviews!=='object'||Array.isArray(obj.reviews))throw Error('この単元の履歴ではありません');history=Object.fromEntries(Object.entries(obj.reviews).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)<getDeck().cards.length&&['bad','good'].includes(v)));putHistory(active,history);position=0;flipped=false;render();alert('学習履歴を読み込みました')}catch(err){alert('読み込み失敗：'+err.message)}finally{e.target.value=''}};
-document.addEventListener('keydown',e=>{if(!active||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;let k=e.key.toLowerCase();if(k==='escape'){closeSettings();return}if(k===' '){e.preventDefault();flip()}else if(k==='enter'){if(document.activeElement?.tagName==='BUTTON')return;e.preventDefault();flip()}else if(k==='arrowright'||k==='j'){e.preventDefault();step(1)}else if(k==='arrowleft'||k==='k'){e.preventDefault();step(-1)}else if(k==='1'){e.preventDefault();grade('bad')}else if(k==='2'){e.preventDefault();grade('good')}else if(k==='r'){e.preventDefault();position=0;flipped=false;render()}});
+document.addEventListener('keydown',e=>{if(!active||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;let k=e.key.toLowerCase();if(k==='escape'){closeSettings();return}if(k===' '){e.preventDefault();flip()}else if(k==='enter'){e.preventDefault();flip()}else if(k==='arrowright'||k==='j'){e.preventDefault();step(1)}else if(k==='arrowleft'||k==='k'){e.preventDefault();step(-1)}else if(k==='1'){e.preventDefault();grade('bad')}else if(k==='2'){e.preventDefault();grade('good')}else if(k==='r'){e.preventDefault();position=0;flipped=false;render()}});
 renderHome();
 </script>
 </body>
