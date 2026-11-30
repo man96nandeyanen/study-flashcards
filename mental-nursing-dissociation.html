@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19354d">
+<title>精神看護学・実践｜解離症状・薬物療法・人物理解</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#22384e;background:#f2f6fa;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #fcac46;outline-offset:2px}.wrap{max-width:840px;margin:auto;padding:0 16px 48px}.hero{background:linear-gradient(112deg,#19354d,#285d7c);color:white;padding:22px 0 24px;margin-bottom:24px}.hero h1{font-size:clamp(21px,4.4vw,30px);margin:0 0 7px}.hero p{font-size:13px;opacity:.85;line-height:1.7;margin:0}.intro{color:#576979;font-size:14px;line-height:1.7}.panel{background:white;border:1px solid #dee6ef;border-radius:18px;padding:18px;box-shadow:0 5px 28px #19354d09}.deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.deck-button{text-align:left;border:1px solid #cfdee9;border-radius:17px;background:#fbfdff;padding:22px 19px;display:flex;flex-direction:column;gap:9px;min-height:170px;color:inherit}.deck-button:hover{background:#edf5fd;border-color:#77a7cf}.deck-button strong{font-size:19px;line-height:1.4}.deck-button small{font-size:13px;color:#61798c;line-height:1.5}.pill{font-size:12px;font-weight:bold;color:#2e6da1}.stats{font-size:13px;color:#385e77}.hidden{display:none!important}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.link-button{background:white;border:1px solid #d1dee9;border-radius:10px;padding:10px 14px;color:#214e70}.count{font-weight:700;font-variant-numeric:tabular-nums}.topic{font-size:12px;color:#648298}.progress{height:8px;background:#e5edf4;border-radius:100px;overflow:hidden;margin:13px 0 16px}.progress .fill{height:100%;width:0;background:#327eb6;transition:width .2s}.flashcard{width:100%;min-height:300px;border-radius:15px;padding:26px 21px;background:linear-gradient(140deg,#f7fbff,#eaf4fd);color:#18374e;border:2px solid #c7dcee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;user-select:none;-webkit-user-select:none}.flashcard .side{font-size:13px;font-weight:700;letter-spacing:.08em;color:#537996}.flashcard .body{font-size:clamp(21px,4.7vw,29px);line-height:1.65;font-weight:700;overflow-wrap:anywhere}.flashcard .hint{font-size:12px;color:#66839b}.arrows,.grade-row{display:flex;gap:10px;margin-top:12px}.arrows button,.grade-row button{flex:1;min-height:48px;border-radius:11px;border:1px solid #bdcede;background:white;color:#1d3d56;padding:11px 7px;font-weight:650}.grade-row .bad{background:#fff2ef;border-color:#edc7c1;color:#8c3930}.grade-row .good{background:#ecf7ef;border-color:#b6dbc4;color:#245f3f}.arrows button:hover,.grade-row button:hover{filter:brightness(.98)}.settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}.settings select,.settings button{background:white;color:#214c65;padding:9px 11px;border:1px solid #bdcede;border-radius:9px;font-size:13px}.status{font-size:13px;color:#526b7d;margin-top:12px;min-height:22px}.help{margin-top:15px;padding:14px 16px;border:1px solid #dbe5ee;border-radius:14px;background:white}.help strong{display:block;margin-bottom:8px}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}.keys span{line-height:2}kbd{background:#eef2f5;padding:3px 6px;border:1px solid #cdd8e2;border-bottom-width:3px;border-radius:6px;font:inherit}.note{color:#627689;font-size:12px;line-height:1.8;margin:12px 0 0}.empty{font-size:17px;line-height:1.7}.footer{font-size:12px;color:#708294;margin-top:20px;line-height:1.8}@media(max-width:620px){.hero{padding:18px 0}.deck-grid{grid-template-columns:1fr}.deck-button{min-height:128px}.wrap{padding:0 12px 35px}.panel{padding:12px}.flashcard{min-height:245px;padding:19px 13px}.arrows button,.grade-row button{font-size:14px}.arrows button{padding:10px 5px}.keys{grid-template-columns:1fr 1fr}}
+
+/* 横画面対応 2026-11: 横画面はカードと操作を左右2カラムに配置。学習内容・履歴キーは変更しない。 */
+.study-layout{display:block}
+.controls{display:block}
+.settings-toggle,.settings-close{display:none}
+/* 前面の見やすさを維持しつつ、小画面の縦画面も読みやすく */
+@media (max-width:620px) and (orientation:portrait){
+ .flashcard .body{font-size:clamp(18px,5.2vw,24px);line-height:1.48}
+ .flashcard{gap:10px}
+}
+/* スマートフォンの横画面だけを全画面学習モードにする */
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
+ html{height:100%;overflow:hidden}
+ body.study-active{height:100%;overflow:hidden;background:#f2f6fa}
+ body.study-active .hero,body.study-active .footer,body.study-active .help{display:none}
+ body.study-active main.wrap{
+  position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;
+  padding:0;overflow:hidden;
+ }
+ body.study-active #study{
+  display:flex;flex-direction:column;min-height:0;height:100%;
+  padding:max(3px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+ }
+ #study .study-nav{min-height:26px;max-height:28px;flex:0 0 28px;margin:0 0 3px;gap:6px;flex-wrap:nowrap}
+ #study .study-nav .link-button{padding:4px 9px;font-size:12px;line-height:17px;white-space:nowrap;border-radius:7px}
+ #study .count{font-size:12px;white-space:nowrap}
+ #study .panel{position:relative;display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden;padding:6px;border-radius:10px}
+ #study .study-head{min-height:18px;max-height:22px;flex:0 0 22px;margin:0;flex-wrap:nowrap;gap:8px}
+ #study .study-head strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ #study .study-head .topic{font-size:11px;max-width:42%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #study .progress{height:3px;flex:0 0 3px;margin:2px 0 5px}
+ #study .study-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(195px,.78fr);gap:7px}
+ #study .flashcard{height:100%;min-height:0;max-height:100%;border-radius:9px;padding:6px 9px;gap:3px;overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start;scrollbar-width:thin}
+ #study .flashcard .side{font-size:10px;line-height:1.1;letter-spacing:0;flex:0 0 auto}
+ #study .flashcard .body{font-size:clamp(13px,2.75vw,19px);line-height:1.32;font-weight:700;flex:0 0 auto;margin:auto 0;white-space:normal;overflow-wrap:anywhere}
+ #study .flashcard .hint{display:none}
+ #study .flashcard.dense .body{font-size:clamp(12px,2.3vw,16px);line-height:1.26}
+ #study .flashcard.extra-dense .body{font-size:clamp(11px,2.05vw,14px);line-height:1.23}
+ #study .controls{min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px}
+ #study .arrows,#study .grade-row{margin:0;min-height:0;gap:5px;display:flex}
+ #study .arrows{flex:1}
+ #study .grade-row{flex:1.1}
+ #study .arrows button,#study .grade-row button{min-height:0;height:100%;padding:3px 2px;border-radius:8px;font-size:clamp(10px,2.4vw,13px);line-height:1.15;white-space:normal}
+ #study .settings-toggle{display:block;flex:0 0 31px;min-height:0;border:1px solid #c8d9e4;border-radius:8px;background:#edf5fb;color:#235673;font-size:12px;font-weight:700}
+ #study .settings{display:none;position:absolute;z-index:10;inset:4px;overflow-y:auto;align-content:start;align-items:start;justify-content:start;flex-direction:row;gap:8px;padding:13px;background:#fff;border:2px solid #b3d0e6;border-radius:10px;box-shadow:0 8px 30px #263b5255;margin:0}
+ #study .settings.is-open{display:flex}
+ #study .settings-close{display:block;order:-1;background:#edf5ff;border:1px solid #a7bed2;border-radius:8px;min-height:34px}
+ #study .settings label{display:flex;align-items:center;gap:6px;font-size:13px}
+ #study .settings select,#study .settings button{min-height:35px;padding:5px 8px}
+ #study .status{flex:0 0 17px;min-height:0;max-height:17px;font-size:10px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 0}
+}
+/* ごく低い横画面でも、最低限のボタンを残す */
+@media (orientation:landscape) and (max-height:280px) and (pointer:coarse){
+ #study .study-nav{flex-basis:25px;max-height:25px}
+ #study .study-head{flex-basis:18px;max-height:18px}
+ #study .panel{padding:4px}
+ #study .flashcard{padding:4px 6px}
+ #study .flashcard .body{font-size:13px;line-height:1.22}
+ #study .flashcard.dense .body,#study .flashcard.extra-dense .body{font-size:11.5px;line-height:1.2}
+ #study .settings-toggle{flex-basis:26px}
+ #study .controls{gap:3px}
+ #study .status{display:none}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><h1>精神看護学・実践｜解離症状・薬物療法・人物理解</h1><p>全75問。スマホではタップ、パソコンではショートカットキーで学習。</p></div></header>
+<main class="wrap">
+<section id="home"><p class="intro">個人を特定できる情報を含まない一般学習教材です。診断や処方判断には使用せず、添付文書・医師の指示・施設基準を確認してください。</p><div id="deckList" class="deck-grid"></div><p><a href="./index.html">一問一答問題集トップへ</a></p></section>
+<section id="study" class="hidden" aria-label="暗記カード学習">
+<div class="toolbar study-nav"><button class="link-button" id="goHome">← 単元一覧に戻る</button><span class="count" id="num"></span></div>
+<div class="panel">
+<div class="toolbar study-head"><strong id="deckName"></strong><span class="topic" id="topic"></span></div>
+<div class="progress"><div class="fill" id="fill"></div></div>
+<div class="study-layout">
+<button id="flashcard" class="flashcard" aria-label="問題と答えを切り替え"><span id="side" class="side">表面・問題</span><span id="face" class="body"></span><span class="hint">タップ／クリック、またはSpace・Enterで裏返す</span></button>
+<div class="controls">
+<div class="arrows"><button id="prev">← 前へ</button><button id="flip">裏返す</button><button id="next">次へ →</button></div>
+<div class="grade-row"><button id="bad" class="bad">✕ 覚えていない（1）</button><button id="good" class="good">✓ 覚えた（2）</button></div>
+<button type="button" id="settingsToggle" class="settings-toggle" aria-expanded="false" aria-controls="settingsPanel">⚙ 出題方式・履歴設定</button>
+</div>
+</div>
+<div class="settings" id="settingsPanel"><button type="button" class="settings-close" id="settingsClose">✕ 閉じる</button><label>出題方式：<select id="mode"><option value="order">番号順</option><option value="shuffle">ランダム</option><option value="missed">間違えた問題だけ</option></select></label><button id="restart">最初に戻る</button><button id="export">履歴を保存</button><button id="import">履歴を読み込む</button><button id="reset">履歴リセット</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+<div id="status" class="status" aria-live="polite"></div>
+</div>
+<div class="help"><strong>キーボード操作</strong><div class="keys"><span><kbd>Space</kbd> / <kbd>Enter</kbd> 裏返す</span><span><kbd>→</kbd> / <kbd>J</kbd> 次へ</span><span><kbd>←</kbd> / <kbd>K</kbd> 前へ</span><span><kbd>1</kbd> 覚えていない</span><span><kbd>2</kbd> 覚えた</span><span><kbd>R</kbd> 先頭へ</span></div></div>
+</section>
+<p class="footer">注：各単元は作成済みの一問一答を移植しています。法令・判例の追加検証はしていません。公開Webサイトにする場合は、第三者がサイトを閲覧できる点に注意してください。学習履歴は端末間で自動同期しません。「履歴を保存／読み込む」で引き継げます。</p>
+</main>
+<script>
+const decks=[{"id":"psychiatry-dissociation-general-v1","name":"精神看護学・実践｜解離症状・薬物療法・人物理解","desc":"一般化した学習用。個別の診療情報や実際の患者の処方は含まない。","sections":[[0,10,"解離・症状の理解"],[10,35,"精神科薬物療法"],[35,55,"身体管理・喘息・栄養"],[55,75,"心理・対人関係・看護"]],"cards":[["解離とは何か？","意識、記憶、自己感覚など、本来統合されている機能の連続性が乱れる現象。"],["機能性発作は本人が意図的に起こしているのか？","通常は意図的ではない。症状を演技と決めつけない。"],["過換気でみられる症状は？","息苦しさ、めまい、しびれ、筋緊張など。低酸素の原因は別途評価する。"],["機能性発作とてんかんは併存し得るか？","あり得る。既往診断だけで新たな発作の原因を確定しない。"],["通常の脳波が正常ならてんかんを完全に除外できるか？","できない。症状や必要に応じた検査を含めて医師が判断する。"],["解離性障害だけで意識障害を説明してよいか？","不可。低血糖、低酸素、薬剤、神経疾患などの身体的原因を評価する。"],["発作の原因と誘因の違いは？","原因は症状を成立させる病態。誘因は発症や増悪に関わるきっかけ。"],["心理的ストレスが発作に先行すれば因果関係は確定するか？","しない。時間的関連は手がかりだが、他の要因も検討する。"],["解離症状の有無は人格全体を表すか？","表さない。症状、生活上の能力、性格、本人の希望は区別する。"],["解離症状への薬物療法の基本的な位置づけは？","併存する不安、抑うつ、不眠等への治療が中心。解離専用薬ではない。"],["ジアゼパム（セルシン・ホリゾン）の薬効は？","ベンゾジアゼピン系。抗不安、鎮静、筋弛緩、抗痙攣作用。"],["ジアゼパム使用時の重要な観察項目は？","意識、呼吸数、SpO₂、血圧、眠気、ふらつき。呼吸抑制や転倒に注意。"],["ジアゼパムと他の鎮静薬を併用すると何に注意する？","鎮静作用が重なり、呼吸抑制、転倒、過鎮静の危険が高まる。"],["ベンゾジアゼピンを長期使用すると何に注意する？","耐性、依存、離脱症状。自己判断で急に中止しない。"],["セルトラリンの薬剤分類は？","SSRI（選択的セロトニン再取り込み阻害薬）。"],["セルトラリンの主な治療目的は？","うつ病・うつ状態や不安関連症状など。具体的な適応・目的は医師に確認。"],["セルトラリンの消化器系副作用は？","悪心、下痢、食欲低下など。食事摂取量との関連を確認する。"],["アリピプラゾールの薬剤分類は？","非定型抗精神病薬。ドパミンD₂受容体部分作動薬。"],["アリピプラゾールで注意する精神・運動系副作用は？","アカシジア、焦燥、不眠、振戦、錐体外路症状など。"],["アカシジアとは？","じっとしていられない内的な落ち着かなさや運動性の増加。"],["アリピプラゾールは急性の呼吸困難を直接治療する薬か？","違う。呼吸困難の身体的評価を優先する。"],["バルプロ酸Na（デパケン）の薬効は？","抗てんかん薬。気分安定薬としても用いられる。"],["バルプロ酸の服用だけでてんかんと診断できるか？","できない。処方には気分安定など別の目的もある。"],["バルプロ酸使用時に注意する検査・副作用は？","肝機能、血算・血小板、必要時血中濃度。高アンモニア血症等にも注意。"],["ビペリデン（アキネトン）の作用は？","抗コリン作用。薬剤性パーキンソニズムなどの改善に用いる。"],["ビペリデンで注意する副作用は？","便秘、口渇、排尿困難、認知機能への影響など。"],["アトモキセチンの薬効分類は？","ADHD治療薬。選択的ノルアドレナリン再取り込み阻害薬。"],["アトモキセチンの摂食関連副作用は？","食欲減退、悪心、体重減少など。"],["アトモキセチン使用時の循環・睡眠の注意点は？","脈拍や血圧の変化、動悸、不眠などを観察する。"],["薬剤の処方だけからADHDを確定できるか？","できない。診断と処方意図は医師の記録で確認する。"],["エスゾピクロンはどんな薬か？","非ベンゾジアゼピン系睡眠薬。入眠・睡眠維持を補助する。"],["エスゾピクロンで注意する副作用は？","眠気、ふらつき、転倒、苦味、併用薬による過鎮静など。"],["モサプリドの主な作用は？","消化管運動を促進し、胃部不快感や悪心などを改善する。"],["アセトアミノフェン（カロナール）の作用は？","解熱・鎮痛。重複投与や肝障害に注意する。"],["頓服後に症状が改善すれば薬効だけが原因といえるか？","いえない。時間経過、休息、安心感なども影響する可能性がある。"],["吸入ステロイド薬（ICS）の主な役割は？","気道炎症を抑え、喘息症状や増悪を予防する維持治療。"],["LABAとは何か？","長時間作用性β₂刺激薬。気管支を拡張する。喘息ではICSと組み合わせる。"],["SABAとは何か？","短時間作用性β₂刺激薬。喘息発作時の気管支拡張に使用する。"],["β₂刺激薬の副作用として注意する症状は？","動悸、頻脈、振戦、低カリウム血症など。"],["モンテルカストの薬効は？","ロイコトリエン受容体拮抗薬。喘息の維持管理に用いる。"],["モンテルカストで精神科的に注意することは？","気分、行動、睡眠の変化や希死念慮などがあれば医師に報告する。"],["アンブロキソールの役割は？","去痰薬。痰を排出しやすくする。"],["SpO₂は何を示す？","パルスオキシメータで推定した末梢動脈血酸素飽和度（％）。"],["PaO₂は何を示す？","動脈血酸素分圧。通常mmHgで表す。SpO₂とは別の指標。"],["SpO₂が急低下したら何を確認する？","気道・呼吸・循環、意識、波形、装着、体動・末梢循環。緊急報告を遅らせない。"],["SpO₂90％未満や意識障害・胸痛を伴う場合は？","緊急に身体状態を評価し、医師へ報告。施設の救急対応基準に従う。"],["嘔吐を伴う意識障害で重要な危険は？","誤嚥と気道閉塞。気道・呼吸を確保し緊急対応する。"],["痙攣様発作の観察記録で重要なのは？","開始・持続時間、意識反応、運動の特徴、呼吸・循環、回復経過。"],["経口頓服の服用が危険な状況は？","意識障害、強い嘔吐、嚥下困難など。無理に飲ませず医師に相談する。"],["低栄養や脱水の観察項目は？","体重推移、摂取量、尿量、血圧、脈拍、採血、全身状態。"],["糖・電解質輸液の主な目的は？","水分、電解質、一定量の糖質の補給。製剤ごとに組成が異なる。"],["アミノ酸・糖・電解質・ビタミン輸液の役割は？","栄養と水分の補助。通常、単独で十分な一日分の栄養を満たさない。"],["ヘパリンロックの目的は？","留置ルートの閉塞予防。施設手順・処方に従う。栄養補給ではない。"],["点滴中に痛みを訴えたら何を確認する？","刺入部、腫脹、発赤、漏れ、血管痛、滴下状況。施設手順で対応し報告。"],["長期摂食不良後に栄養を再開する際の注意は？","再栄養症候群。リン・カリウム・マグネシウムなどを医師と評価する。"],["自立したい人が支援を求めることは矛盾するか？","必ずしも矛盾しない。援助を利用しながら自分で選ぶことも自立の一部。"],["仕事はできるが継続できない場合、何を評価する？","業務能力と持続可能性を分け、疲労、勤務条件、休息、支援を評価する。"],["休めないという思いはどんな負担につながり得る？","予期不安、緊張の持続、過剰な努力、疲労蓄積など。"],["活動が楽しいことと身体的に疲れないことは同じか？","違う。心理的充足と身体的疲労は並存し得る。"],["疲労を言語化しにくい人への説明の工夫は？","具体例、短い言葉、選択肢、休息の目安を用いて理解を確かめる。"],["『つらい』としか言えないときの関わりは？","苦痛を受け止め、身体症状と感情を分け、短い質問で確認する。"],["食べたい物が決まらず食事が進まない場合の評価は？","感覚的好み、意思決定、こだわり、消化器症状、薬剤、身体状態を検討。"],["食事のこだわりをわがままと判断してよいか？","不可。本人の困難と栄養上の危険を別々に評価する。"],["支援者によって会話しやすさが変わる場合の仮説は？","信頼、安心感、過去の関係、説明の仕方など。意図を断定しない。"],["ナースコールが繰り返されるときの基本姿勢は？","安全を確認し、必要な支援と予測可能で一貫した対応をチームで検討する。"],["援助要請を行えた場合、どんな意味がある？","苦痛や危険を伝える力として評価できる。自殺リスクは別に評価する。"],["処置への拒否を観察した際に確認すべきことは？","痛み、不安、理解、同意、過去の経験、本人が受け入れられる代替案。"],["強い抗議は常に攻撃性や操作性の表れか？","違う。苦痛が伝わらない経験や不安、意思の尊重を求める反応も考えられる。"],["家族の支援と家族への不満は両立するか？","両立する。本人と家族双方の視点を確認し、単純な善悪に還元しない。"],["本人が死にたいと語った場合の評価は？","希死念慮の強さ、具体性、意図、手段へのアクセス、既往、保護因子。緊急時は直ちに報告。"],["将来の希望を語れば自殺リスクがないと言えるか？","言えない。希望は保護因子の一つで、危険性の評価を省略しない。"],["心理分析で事実・解釈・不明点を分ける理由は？","観察と推測を混同せず、偏見や根拠のない診断を避けるため。"],["診療記録から創作する際、仮名だけで十分か？","不十分。具体的な病歴、所属、時期、発言、処方の組み合わせを避け、一般化する。"],["キャラクターを立体的にする観察の視点は？","希望、強み、弱み、価値観、場面による反応の違い、葛藤を観察する。"],["症状と人物の個性を分ける利点は？","病名だけで人物を描かず、本人の尊厳と多面的な人物像を保てる。"]]}];
+const PREFIX='study-cards-2026-';
+const $=id=>document.getElementById(id);
+let active=null,mode='order',order=[],position=0,flipped=false,history={};
+function getHistory(id){try{return JSON.parse(localStorage.getItem(PREFIX+id)||'{}')}catch(_){return {}}}
+function putHistory(id,v){try{localStorage.setItem(PREFIX+id,JSON.stringify(v));return true}catch(_){return false}}
+function getDeck(){return decks.find(d=>d.id===active)}
+function deckStats(d){let v=Object.values(getHistory(d.id));return `覚えた ${v.filter(x=>x==='good').length}問 ／ 要復習 ${v.filter(x=>x==='bad').length}問`}
+function renderHome(){let target=$('deckList');target.textContent='';for(const d of decks){let btn=document.createElement('button');btn.type='button';btn.className='deck-button';let top=document.createElement('span');top.className='pill';top.textContent=`全${d.cards.length}問`;let title=document.createElement('strong');title.textContent=d.name;let desc=document.createElement('small');desc.textContent=d.desc;let stats=document.createElement('span');stats.className='stats';stats.textContent=deckStats(d);btn.append(top,title,desc,stats);btn.onclick=()=>openDeck(d.id);target.append(btn)}}
+function currentPool(){let d=getDeck();if(!d)return [];return mode==='missed'?order.filter(i=>history[i]==='bad'):order}
+function selectedIndex(){return currentPool()[position]}
+function render(){let d=getDeck();if(!d)return;let pool=currentPool();$('deckName').textContent=d.name;if(!pool.length){$('num').textContent='0 / 0';$('topic').textContent='';$('side').textContent='復習完了';$('face').textContent='「覚えていない」と評価した問題はありません。番号順に戻して学習しましょう。';$('fill').style.width='0%';$('status').textContent='';$('flashcard').disabled=true;return}$('flashcard').disabled=false;position=Math.max(0,Math.min(position,pool.length-1));let i=selectedIndex();let c=d.cards[i];$('num').textContent=`${position+1} / ${pool.length}（第${i+1}問）`;$('topic').textContent=((Array.isArray(d.sections)?d.sections:[]).find(a=>i>=a[0]&&i<a[1])||[])[2]||'';$('side').textContent=flipped?'裏面・答えと解説':'表面・問題';$('face').textContent=c[flipped?1:0];$('flashcard').classList.toggle('dense',c[flipped?1:0].length>64);$('flashcard').classList.toggle('extra-dense',c[flipped?1:0].length>115);$('flashcard').scrollTop=0;$('fill').style.width=`${(position+1)/pool.length*100}%`;let h=history[i];let v=Object.values(history);$('status').textContent=`この問題：${h==='good'?'覚えた ✓':h==='bad'?'覚えていない ✕':'未評価'}　｜　覚えた${v.filter(x=>x==='good').length}問・要復習${v.filter(x=>x==='bad').length}問`}
+function openDeck(id){document.body.classList.add('study-active');active=id;history=getHistory(id);order=[...getDeck().cards.keys()];mode='order';$('mode').value=mode;position=0;flipped=false;$('home').classList.add('hidden');$('study').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'instant'})}
+function goHome(){document.body.classList.remove('study-active');closeSettings();active=null;$('study').classList.add('hidden');$('home').classList.remove('hidden');renderHome();window.scrollTo({top:0,behavior:'instant'})}
+function flip(){if(currentPool().length){flipped=!flipped;render()}}
+function step(delta){let p=currentPool();if(!p.length)return;position=(position+delta+p.length)%p.length;flipped=false;render()}
+function grade(value){let p=currentPool();if(!p.length)return;let thisIdx=p[position];let nextIdx=p[(position+1)%p.length];history[thisIdx]=value;let saved=putHistory(active,history);let revised=currentPool();position=revised.indexOf(nextIdx);if(position<0)position=revised.length>0?Math.min(revised.length-1,p.length-1):0;flipped=false;render();if(!saved)$('status').textContent='この環境では履歴が保存できないため、履歴を保存してください。'}
+function switchMode(v){closeSettings();mode=v;order=[...getDeck().cards.keys()];if(v==='shuffle'){for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}position=0;flipped=false;render()}
+function closeSettings(){$('settingsPanel').classList.remove('is-open');$('settingsToggle').setAttribute('aria-expanded','false')}
+$('settingsToggle').onclick=()=>{const open=$('settingsPanel').classList.toggle('is-open');$('settingsToggle').setAttribute('aria-expanded',String(open));};
+$('settingsClose').onclick=closeSettings;
+$('goHome').onclick=goHome;$('flashcard').onclick=flip;$('flip').onclick=flip;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('bad').onclick=()=>grade('bad');$('good').onclick=()=>grade('good');$('mode').onchange=e=>switchMode(e.target.value);$('restart').onclick=()=>{position=0;flipped=false;render()};
+$('reset').onclick=()=>{if(confirm('この単元の学習履歴を消去しますか？')){history={};putHistory(active,history);position=0;flipped=false;render()}};
+$('export').onclick=()=>{if(!active)return;let content=JSON.stringify({format:'2026-study-cards-v1',deck:active,exported:new Date().toISOString(),reviews:history},null,2);let url=URL.createObjectURL(new Blob([content],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`${active}-review.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('import').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(obj.deck!==active||!obj.reviews||typeof obj.reviews!=='object'||Array.isArray(obj.reviews))throw Error('この単元の履歴ではありません');history=Object.fromEntries(Object.entries(obj.reviews).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)<getDeck().cards.length&&['bad','good'].includes(v)));putHistory(active,history);position=0;flipped=false;render();alert('学習履歴を読み込みました')}catch(err){alert('読み込み失敗：'+err.message)}finally{e.target.value=''}};
+document.addEventListener('keydown',e=>{if(!active||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;let k=e.key.toLowerCase();if(k==='escape'){closeSettings();return}if(k===' '){e.preventDefault();flip()}else if(k==='enter'){e.preventDefault();flip()}else if(k==='arrowright'||k==='j'){e.preventDefault();step(1)}else if(k==='arrowleft'||k==='k'){e.preventDefault();step(-1)}else if(k==='1'){e.preventDefault();grade('bad')}else if(k==='2'){e.preventDefault();grade('good')}else if(k==='r'){e.preventDefault();position=0;flipped=false;render()}});
+renderHome();openDeck(decks[0].id);
+</script>
+</body>
+</html>
