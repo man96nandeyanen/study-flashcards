@@ -7,3 +7,6 @@ window.STUDY_FIREBASE_CONFIG = {
   "messagingSenderId": "546846568935",
   "appId": "1:546846568935:web:1e3c79bec4917caa890d42"
 };
+
+// Enable cloud connection after client checks Firestore access controls.
+window.STUDY_FIREBASE_SETUP_ONLY = false;
