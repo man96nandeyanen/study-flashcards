@@ -1,37 +1,35 @@
-/* Desktop text selection for public flashcards. Touch taps and keyboard shortcuts remain unchanged. */
+/* Treat public flashcards as selectable text on desktop mice.
+   Mouse clicks do not flip the card: use the dedicated flip button or Enter/Space.
+   Touch taps (including phones/tablets) retain their original flip behavior. */
 (() => {
-  let down = null;
-  let dragged = null;
-  const targetCard = node => node?.closest?.('#flashcard, #card');
+  const cardOf = target => target?.closest?.('#flashcard, #card');
+  let lastPointer = null;
+
   document.addEventListener('pointerdown', e => {
-    down = null;
-    dragged = null;
-    const card = targetCard(e.target);
-    if (card && e.pointerType === 'mouse' && e.button === 0) {
-      down = { card, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
-    }
+    lastPointer = {card: cardOf(e.target), type: e.pointerType};
   }, true);
-  document.addEventListener('pointermove', e => {
-    if (down && e.pointerId === down.id && Math.hypot(e.clientX-down.x,e.clientY-down.y) > 5) down.moved = true;
-  }, true);
-  document.addEventListener('pointerup', e => {
-    if (down && e.pointerId === down.id) {
-      if (Math.hypot(e.clientX-down.x,e.clientY-down.y) > 5 || down.moved) dragged = down.card;
-      down = null;
-    }
-  }, true);
-  document.addEventListener('pointercancel', () => { down = null; dragged = null }, true);
+
   document.addEventListener('click', e => {
-    const card = targetCard(e.target);
+    const card = cardOf(e.target);
     if (!card || e.target.closest('a')) return;
+
+    // PointerEvent.click is available in modern browsers. The captured
+    // pointerdown is a fallback for browsers reporting a plain MouseEvent.
+    const type = e.pointerType || (lastPointer?.card === card ? lastPointer.type : '');
+    const desktopMouse = type === 'mouse' ||
+      (!type && e.detail > 0 && !!window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches);
+
     const selection = window.getSelection?.();
-    const isSelectingCardText = !!(selection && !selection.isCollapsed && selection.toString().trim() &&
+    const selectedCardText = !!(selection && !selection.isCollapsed && selection.toString().trim() &&
       ((selection.anchorNode && card.contains(selection.anchorNode)) ||
        (selection.focusNode && card.contains(selection.focusNode))));
-    if (dragged === card || isSelectingCardText) {
-      e.preventDefault();
+
+    lastPointer = null;
+    if (desktopMouse || selectedCardText) {
+      // Block the card's existing click-to-flip handler, not text selection,
+      // right-click menus, keyboard shortcuts, or dedicated controls.
       e.stopImmediatePropagation();
-      dragged = null;
+      if (desktopMouse) e.preventDefault();
     }
   }, true);
 })();
