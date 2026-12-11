@@ -71,6 +71,14 @@
  #study .controls{gap:3px}
  #study .status{display:none}
 }
+
+/* Text can be highlighted and searched on desktop without losing mobile tap controls. */
+@media (hover:hover) and (pointer:fine) {
+  .flashcard, .flashcard .body {user-select:text;-webkit-user-select:text;}
+  .flashcard {cursor:default;}
+  .flashcard .body {cursor:text;}
+}
+.flashcard:focus-visible{outline:3px solid #327eb6;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -83,7 +91,7 @@
 <div class="toolbar study-head"><strong id="deckName"></strong><span class="topic" id="topic"></span></div>
 <div class="progress"><div class="fill" id="fill"></div></div>
 <div class="study-layout">
-<button id="flashcard" class="flashcard" aria-label="問題と答えを切り替え"><span id="side" class="side">表面・問題</span><span id="face" class="body"></span><span class="hint">タップ／クリック、またはSpace・Enterで裏返す</span></button>
+<div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="問題と答えを切り替え"><span id="side" class="side">表面・問題</span><span id="face" class="body"></span><span class="hint">PCは文字のドラッグ選択・右クリックが可能。クリック／タップ・Space・Enterで裏返す</span></div>
 <div class="controls">
 <div class="arrows"><button id="prev">← 前へ</button><button id="flip">裏返す</button><button id="next">次へ →</button></div>
 <div class="grade-row"><button id="bad" class="bad">✕ 覚えていない（1）</button><button id="good" class="good">✓ 覚えた（2）</button></div>
@@ -126,5 +134,6 @@ $('import').onclick=()=>$('importFile').click();$('importFile').onchange=async e
 document.addEventListener('keydown',e=>{if(!active||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;let k=e.key.toLowerCase();if(k==='escape'){closeSettings();return}if(k===' '){e.preventDefault();flip()}else if(k==='enter'){e.preventDefault();flip()}else if(k==='arrowright'||k==='j'){e.preventDefault();step(1)}else if(k==='arrowleft'||k==='k'){e.preventDefault();step(-1)}else if(k==='1'){e.preventDefault();grade('bad')}else if(k==='2'){e.preventDefault();grade('good')}else if(k==='r'){e.preventDefault();position=0;flipped=false;render()}});
 renderHome();openDeck(decks[0].id);
 </script>
+<script src="./card-selection.js"></script>
 </body>
 </html>
