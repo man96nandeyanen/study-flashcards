@@ -20,6 +20,7 @@ const sourceSpecs=[
 ['mental-nursing-25-33.html',h=>extract(h,'cards').map(c=>make('nursing25_33_'+c.id,'医療観察法・スティグマ・セルフヘルプ','精神看護学',c.topic,c.q,c.a+'\n\n解説：'+c.e,{legacy:{key:'mental-nursing-25-33-v1',index:c.id,good:'known',bad:'miss'}}))],
 ['mental-nursing-34-51.html',h=>extract(h,'cards').map(c=>make('nursing34_51_'+c.id,'統合失調症①・症状・看護・服薬','精神看護学',c.topic,c.q,c.a+'\n\n解説：'+c.e,{legacy:{key:'mental-nursing-34-51-v1',index:c.id,good:'known',bad:'miss'}}))],
 ['mental-nursing-dissociation.html',h=>fromDecks(h,'精神看護学・実践')],
+['mental-nursing-ks1-pharma.html',h=>fromDecks(h,'精神看護学・実践')],
 ['manga-113-132.html',h=>extract(h,'qs').map((c,i)=>make('manga_'+i,'箱書き・構成・ファーストシーン','漫画制作','p.'+c[0],c[1],c[2]+'\n\n解説：'+c[3]+'\n制作チェック：'+c[4],{legacy:{key:'manga113-132-v1',index:i,good:'ok',bad:'miss'}}))],
 ['divorce-2026.html',h=>extract(h,'CARDS').map(c=>make('divorce_'+c.id,'離婚手続き・共同親権・養育費','生活と法律',c.category,c.front,c.back+'\n\n解説：'+c.explain,{source:c.source,sourceName:c.sourceName,legacy:{key:'jp_divorce_flashcards_20261125_v1',index:c.id,good:'known',bad:'missed',nested:'grades'}}))]
 ];
